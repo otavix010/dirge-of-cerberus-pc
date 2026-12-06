@@ -1,0 +1,40 @@
+{
+  "nome": "Dirge of Cerberus: Final Fantasy VII",
+  "serial": "SLUS-21419",
+  "elf": "SLUS_214.19",
+  "cd_root": "",
+  "exe": "dirge.exe",
+  "iso_sha1": [],
+  "elf_sha1": [
+    "03f5a7f6ad74a46905c9d4b7179b7ce9cc09daf8"
+  ],
+  "versao": "de teste, SLUS-21419",
+  "ambiente": {
+    "PS2X_VU1_NATIVO": "1",
+    "PS2X_GS_THREAD": "1",
+    "PS2X_MTVU": "0",
+    "PS2X_GS_FILA": "65536",
+    "PS2X_MTVU_FILA": "2048",
+    "PS2X_GS_THREADS": "4",
+    "PS2X_GS_GIRO": "0",
+    "PS2X_RELOGIO_REAL": "1",
+    "PS2X_ESTADOS": "1",
+    "PS2X_MC_SIO2": "1",
+    "PS2X_RPC_SEM_SERVIDOR_FALHA": "1",
+    "PS2X_IOP_OHCI": "1",
+    "PS2X_IOP_SYSMEM_256": "1",
+    "PS2X_DMA_MFIFO": "1"
+  },
+  "elf_estendido": {
+    "formato": "zlib",
+    "arquivo": "E419C51B\\KEL.DAT",
+    "entradas": [
+      {
+        "offset": "0xCDC800",
+        "tamanho": "0x1800",
+        "endereco": "0x516B40"
+      }
+    ],
+    "sha1": "2c3f2c1da83fa14607cb42e9932710f29dc55c4c"
+  }
+}
