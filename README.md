@@ -34,7 +34,7 @@ Port nativo para PC por **recompilação estática** com o motor PS2 próprio do
 | Gerador (`gerar.cmd`) | **ainda não existe** |
 | Desempenho | **sem dado**: o jogo ainda não inicia no nosso motor |
 | Windows 10/11 | alvo do port |
-| Linux / SteamOS | **não suportado no momento** (só o port de *God of War: Ascension* tem versão Linux, beta) |
+| Linux / SteamOS | **não suportado no momento** (este port ainda não roda; os ports de PS2 que já rodam têm versão Linux em beta, pelo Proton) |
 
 Quando o port começar a rodar, este README ganha os requisitos, o desempenho medido (PC 1, PC 2, Notebook e Portátil) e as perguntas frequentes, como nos [ports que já geram](https://github.com/otavix010/god-of-war-2-pc).
 
