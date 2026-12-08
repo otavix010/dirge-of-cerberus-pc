@@ -3,6 +3,20 @@
 O Otavix Launcher mostra este arquivo na página "Novidades" do jogo. Cada atualização tem um título
 "## <data> · <versão>" e o texto em português (### pt) e inglês (### en). As mais novas ficam em cima.
 
+## 07/12/2026 · 0.1.1
+### pt
+- **Linux / SteamOS:** o jogo passou no nosso teste no Linux, no mesmo estágio do Windows (em desenvolvimento). Ele pode ser gerado com `scripts/linux/gerar.sh --iso <a sua ISO>` e jogado pelo Proton com `jogar.sh`. Testamos num portátil com Linux (Legion Go S): gera do zero, passa pela abertura e pelo menu, joga o prólogo, tem som, e o salvamento temporário e o save state salvam e carregam. Nas cenas de ação o portátil fica em ~13 quadros por segundo. Use o GE-Proton (testado: GE-Proton 11).
+- **Som no Windows:** conferido nos testes (abertura, menus e prólogo).
+- **README:** atualizado com o estado atual, as plataformas e o desempenho medido.
+### en
+- **Linux / SteamOS:** the game passed our Linux test, at the same stage as Windows (in development). It can be generated with `scripts/linux/gerar.sh --iso <your ISO>` and played through Proton with `jogar.sh`. We tested on a Linux handheld (Legion Go S): it generates from scratch, gets through the intro and the menu, plays the prologue, has sound, and the temporary save and save states save and load. In action scenes the handheld runs at about 13 frames per second. Use GE-Proton (tested: GE-Proton 11).
+- **Sound on Windows:** checked in testing (intro, menus and prologue).
+- **README:** updated with the current state, the platforms and the measured performance.
+### es
+- **Linux / SteamOS:** el juego pasó nuestra prueba en Linux, en la misma etapa que Windows (en desarrollo). Se puede generar con `scripts/linux/gerar.sh --iso <tu ISO>` y jugar por Proton con `jogar.sh`. Lo probamos en una portátil con Linux (Legion Go S): se genera desde cero, pasa la introducción y el menú, se juega el prólogo, tiene sonido, y el guardado temporal y el save state guardan y cargan. En las escenas de acción la portátil va a unos 13 cuadros por segundo. Usa GE-Proton (probado: GE-Proton 11).
+- **Sonido en Windows:** comprobado en las pruebas (introducción, menús y prólogo).
+- **README:** actualizado con el estado actual, las plataformas y el rendimiento medido.
+
 ## 06/12/2026 · 0.1.0
 ### pt
 - **Jogável no Windows (em desenvolvimento):** abertura, menus, prólogo e o capítulo seguinte rodam com o motor PS2 0.1.41; nos testes, salvar (inclusive o salvamento temporário do menu de pausa) e carregar pelo cartão de memória funcionaram. Ainda em teste: som, Linux e a velocidade nas cenas de ação (cerca de 20 quadros por segundo).
