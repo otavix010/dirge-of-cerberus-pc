@@ -3,6 +3,20 @@
 O Otavix Launcher mostra este arquivo na página "Novidades" do jogo. Cada atualização tem um título
 "## <data> · <versão>" e o texto em português (### pt) e inglês (### en). As mais novas ficam em cima.
 
+## 13/12/2026 · 0.1.3
+### pt
+- **Beta:** o port sai de "em desenvolvimento" para beta no Windows e no Linux / SteamOS: abertura, menus, prólogo e capítulo seguinte com imagem e som; o salvamento pelo cartão de memória (inclusive o temporário do menu de pausa) e o save state salvam e carregam.
+- **Processador de geometria (VU1) nativo:** o gerador traduz os microprogramas do VU1 do jogo para código nativo (antes rodavam num interpretador). No PC de teste o jogo fica nos 30 fps dele também na ação (antes ~20 no prólogo).
+- **Motor PS2 0.1.45:** o motor passa a ler o processador de geometria (VU1) também de arquivos do disco, lê imagens da parte gráfica pelo canal de vídeo sem travar e corrige a leitura de arquivos do disco. Neste jogo, nos testes (Windows e Linux), salvar e carregar seguem funcionando e o jogo segue igual.
+### en
+- **Beta:** the port moves from "in development" to beta on Windows and Linux / SteamOS: intro, menus, prologue and the next chapter with picture and sound; memory card saves (including the pause menu's temporary save) and save states save and load.
+- **Native geometry processor (VU1):** the generator translates the game's VU1 microprograms into native code (they used to run in an interpreter). On the test PC the game stays at its 30 fps in action too (it was ~20 in the prologue).
+- **PS2 engine 0.1.45:** the engine can now read the geometry processor (VU1) code from the disc's files too, reads images back from the graphics chip through the video channel without stalling, and fixes reading files from the disc. In this game, in testing (Windows and Linux), saving and loading still work and the game behaves the same.
+### es
+- **Beta:** el port pasa de "en desarrollo" a beta en Windows y Linux / SteamOS: introducción, menús, prólogo y el capítulo siguiente con imagen y sonido; el guardado en la tarjeta de memoria (incluido el temporal del menú de pausa) y los save states guardan y cargan.
+- **Procesador de geometría (VU1) nativo:** el generador traduce los microprogramas del VU1 del juego a código nativo (antes iban en un intérprete). En el PC de prueba el juego se mantiene en sus 30 fps también en la acción (antes ~20 en el prólogo).
+- **Motor PS2 0.1.45:** el motor ahora también lee el código del procesador de geometría (VU1) de los archivos del disco, lee imágenes de la parte gráfica por el canal de vídeo sin trabarse y corrige la lectura de archivos del disco. En este juego, en las pruebas (Windows y Linux), guardar y cargar siguen funcionando y el juego sigue igual.
+
 ## 08/12/2026 · 0.1.2
 ### pt
 - **Motor PS2 0.1.43:** o motor ganha o que o Onimusha 3 precisou para rodar: blocos de código que o jogo carrega do disco, correções no processador de entrada e saída (IOP), na comunicação com ele (SIF), nos vídeos (IPU/MPEG) e nas transferências de memória (DMA). Neste jogo, nos testes (Windows e Linux), salvar e carregar seguem funcionando e o jogo segue igual.
