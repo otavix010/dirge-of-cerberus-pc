@@ -323,6 +323,11 @@ ferramentas() {
     exec 9>&-
     cd "$R" || exit 1
 }
+# report 1668: a marca fica na pasta do port, e as ferramentas, na pasta pessoal; com o port levado para outro usuário ou
+# sistema (ou a pasta apagada), a etapa refaz o que falta em vez de ser pulada
+for x in "$F/llvm/bin/clang-cl" "$F/llvm/bin/lld-link" "$F/cmake/bin/cmake" "$F/ninja" "$F/winsdk/crt/include"; do
+    [ -e "$x" ] || rm -f "$OUT/1_ferramentas.ok"
+done
 etapa 1_ferramentas ferramentas
 for x in "$F/llvm/bin/clang-cl" "$F/llvm/bin/lld-link" "$F/cmake/bin/cmake" "$F/ninja" "$F/winsdk/crt/include"; do
     [ -e "$x" ] || { rm -f "$OUT/1_ferramentas.ok"; falha "as ferramentas sumiram de $F (falta $x): gere de novo"; }
@@ -376,7 +381,14 @@ disco() {
     case " $J_ISO_SHA1 " in *" $h "*) ;; *) msg "AVISO: a ISO não é a cópia testada (SHA-1 $h). Vou conferir o executável do jogo." ;; esac
     msg 'extraindo os arquivos do disco para trabalho/disc'
     mkdir -p "$T/disc"
-    ferr extrai_iso "$(z "$ISO")" "$(z "$T/disc")" --elf "$J_ELF"
+    # report 1664: imagem sem nenhum executável na raiz (ex.: o disco bônus); o ferr sai do script, por isso o subshell
+    local antes; antes=$(wc -l < "$LOG")   # o log acumula as gerações: olha só a saída desta extração
+    if ! ( ferr extrai_iso "$(z "$ISO")" "$(z "$T/disc")" --elf "$J_ELF" ); then
+        tail -n +$((antes + 1)) "$LOG" | grep -a 'de PS2 na raiz)' > /dev/null && falha "esta ISO não tem o jogo (nenhum executável de PS2 nela). Pode ser o disco bônus: use a ISO do disco principal do $J_NOME ($J_SERIAL).
+  This ISO does not contain the game (no PS2 executable in it). It may be the bonus disc: use the main disc of $J_NOME ($J_SERIAL).
+  Esta ISO no contiene el juego (no tiene ningún ejecutable de PS2). Puede ser el disco extra: usa el disco principal de $J_NOME ($J_SERIAL)."
+        exit 1
+    fi
     [ -f "$ELF" ] || falha "o executável $J_ELF não está nessa ISO. Escolha a ISO do $J_NOME, versão $J_VERSAO."
     h=$(sha1_de "$ELF")
     case " $J_ELF_SHA1 " in *" $h "*) ;; *)
@@ -390,6 +402,11 @@ disco() {
     esac
     printf '%s' "$ISO" > "$ISO_TXT"
 }
+# report 1671: disco marcado como extraído, mas sem o executável do jogo: extrai de novo, e o port deixa de constar como pronto
+if [ -f "$OUT/2_disco.ok" ] && [ ! -f "$ELF" ]; then
+    msg "faltam os arquivos do disco ($J_ELF): extraindo de novo / disc files are missing: extracting again / faltan los archivos del disco: extrayendo de nuevo"
+    rm -f "$OUT/2_disco.ok" "$OUT/7_jogar.ok"
+fi
 etapa 2_disco disco
 
 # ---------------------------------------------------------------------------- 4. tradução
@@ -643,6 +660,7 @@ P=\$(dirname "\$(dirname "\$(dirname "\$W")")")/proton
 z() { echo "Z:\$(echo "\$1" | tr / '\\\\')"; }
 ISO=\$(head -1 "\$R/trabalho/iso.txt")
 [ -f "\$ISO" ] || { echo "A ISO não está mais em \$ISO. Rode o gerar de novo com --de 2_disco."; exit 1; }
+[ -f "\$R/trabalho/disc/$J_ELF_L" ] || { echo "Faltam os arquivos do disco em trabalho/disc. Rode o gerar de novo. / Disc files are missing: run gerar again. / Faltan los archivos del disco: ejecuta gerar de nuevo."; exit 1; }
 export STEAM_COMPAT_DATA_PATH=\${OTX_COMPAT:-\$R/out/proton} STEAM_COMPAT_CLIENT_INSTALL_PATH=\${STEAM_COMPAT_CLIENT_INSTALL_PATH:-\$HOME/.local/share/Steam}
 mkdir -p "\$STEAM_COMPAT_DATA_PATH" "\$R/out" "\$R/estados"
 # o prefixo é refeito pelo script do Proton na 1ª vez e quando o Proton muda de versão (o Experimental se atualiza na
