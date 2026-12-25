@@ -3,6 +3,20 @@
 O Otavix Launcher mostra este arquivo na página "Novidades" do jogo. Cada atualização tem um título
 "## <data> · <versão>" e o texto em português (### pt) e inglês (### en). As mais novas ficam em cima.
 
+## 25/12/2026 · 0.1.7
+### pt
+- **Save state:** carregar um estado podia deixar a imagem parada para sempre, com o som tocando. Corrigido. Os estados salvos nas versões anteriores não carregam nesta: salve de novo depois de atualizar. O salvamento do próprio jogo continua valendo.
+- **Linux:** a geometria era gerada para o modo lento; agora sai igual à do Windows. O jogo é gerado de novo na atualização.
+- **Save state:** um pedido feito durante um vídeo lento agora é recusado, com aviso na tela; antes podia gravar um estado que ficava parado ao ser carregado.
+### en
+- **Save state:** loading a state could freeze the picture for good while the sound kept playing. Fixed. States saved in earlier versions do not load in this one: save again after updating. The game's own saves still work.
+- **Linux:** the geometry code was generated for the slow mode; it now matches the Windows version. The game is generated again when you update.
+- **Save states:** a save requested during a slow video is now refused, with an on-screen notice; it could previously store a state that froze when loaded.
+### es
+- **Save state:** cargar un estado podía dejar la imagen detenida para siempre, con el sonido sonando. Corregido. Los estados guardados en versiones anteriores no cargan en esta: guarda de nuevo después de actualizar. Las partidas guardadas del propio juego siguen sirviendo.
+- **Linux:** la geometría se generaba para el modo lento; ahora sale igual que en Windows. El juego se genera de nuevo al actualizar.
+- **Estados guardados:** si pides guardar durante un vídeo lento, ahora se rechaza con un aviso en pantalla; antes podía guardarse un estado que se quedaba parado al cargarlo.
+
 ## 24/12/2026 · 0.1.6
 ### pt
 - **Gerador:** quando falta o Visual Studio Build Tools ou o Windows SDK, a mensagem do gerador agora aparece em português, inglês e espanhol.

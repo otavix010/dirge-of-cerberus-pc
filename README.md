@@ -26,7 +26,7 @@ Port nativo para PC por **recompilação estática** com o motor PS2 próprio do
 
 ## Estado atual: beta
 
-Jogável nos nossos testes com o motor 0.1.45, no Windows e no Linux / SteamOS: abertura, menus, o prólogo e o capítulo seguinte rodam com imagem e som; salvar (inclusive o salvamento temporário do menu de pausa) e carregar pelo cartão de memória funcionaram, e o save state salva e carrega. O processador de geometria (VU1) roda como código nativo, e no PC 1 o jogo fica nos 30 fps dele também na ação. Ainda em teste: as fases mais adiante e a velocidade em PCs mais fracos (veja [Desempenho medido](#desempenho-medido)). As novidades ficam em `NOVIDADES.md`.
+Jogável nos nossos testes. Com o motor 0.1.47, no Windows: abertura, menus, a primeira luta do prólogo, pausa e Game Over rodam com imagem e som, e o salvamento temporário do menu de pausa salva e carrega. O capítulo seguinte só foi visto com o motor 0.1.45. No Linux / SteamOS o save state salva e carrega. O processador de geometria (VU1) roda como código nativo, e no PC 1 a primeira luta fica em uns 35 quadros por segundo. Ainda em teste: as fases mais adiante e a velocidade em PCs mais fracos (veja [Desempenho medido](#desempenho-medido)). As novidades ficam em `NOVIDADES.md`.
 
 ## Plataformas
 
@@ -41,10 +41,10 @@ FPS no motor publicado, sem a resolução interna (1x). **Só colocamos o que fo
 
 | Máquina | CPU | GPU | FPS |
 |---|---|---|---|
-| **PC 1** | Ryzen 7 9800X3D | RTX 5080 | 30 nos menus, vídeos e na ação (prólogo) |
+| **PC 1** | Ryzen 7 9800X3D | RTX 5080 | 30 nos menus e vídeos; uns 35 na primeira luta (prólogo) |
 | **PC 2** | Core i5-11400F | RX 9060 XT | não medido |
 | **Notebook** | Core i5-10300H (4/8) | GTX 1650 | não medido |
-| **Portátil** | Legion Go S (Linux) | Radeon 780M | roda pelo Proton: ~12 na ação (prólogo) |
+| **Portátil** | Legion Go S (Linux) | Radeon 780M | roda pelo Proton: ~12 na primeira luta (prólogo), com limite de 10 W |
 
 ## Como gerar
 
@@ -62,9 +62,9 @@ Baixe este repositório (botão *Code > Download ZIP*, ou `git clone`) numa past
 
 **Este repositório tem o jogo?** Não. Você precisa da sua própria cópia do DVD; o gerador monta o port no seu PC a partir da sua ISO.
 
-**Roda no Linux ou no SteamOS?** Sim, pelo Proton, no mesmo estágio do Windows (beta). Testamos num portátil com Linux (Legion Go S): gera do zero, joga, tem som, o salvamento temporário e o save state salvam e carregam. Nas cenas de ação o portátil fica em ~12 quadros por segundo.
+**Roda no Linux ou no SteamOS?** Sim, pelo Proton, no mesmo estágio do Windows (beta). Testamos num portátil com Linux (Legion Go S): gera do zero, joga, tem som, o salvamento temporário e o save state salvam e carregam. Na primeira luta o portátil fica em ~12 quadros por segundo, com limite de 10 W.
 
-**A ação roda a quantos quadros por segundo?** No PC 1, nos 30 do próprio jogo. Antes ficava em ~20 porque o processador de geometria (VU1) rodava num interpretador; desde o motor 0.1.45 o gerador o traduz para código nativo.
+**A ação roda a quantos quadros por segundo?** No PC 1, uns 35 na primeira luta. Antes ficava em ~20 porque o processador de geometria (VU1) rodava num interpretador; desde o motor 0.1.45 o gerador o traduz para código nativo.
 
 ## Licença e créditos
 
@@ -76,8 +76,8 @@ Baixe este repositório (botão *Code > Download ZIP*, ou `git clone`) numa past
 
 ## English summary
 
-A **native PC port** of *Dirge of Cerberus: Final Fantasy VII* (PlayStation 2, 2006) by **static recompilation** with the project's own PS2 engine. **Beta**, playable in our tests with engine 0.1.45 on Windows and Linux / SteamOS (intro, menus, the prologue and the next chapter, with sound; memory card saves, including the pause menu's temporary save, and save states work). You will need your own copy of the **American** release (SLUS-21419, Redump "Dirge of Cerberus - Final Fantasy VII (USA)") as an .iso. *Final Fantasy VII* and *Dirge of Cerberus* are trademarks of Square Enix; this is a non-commercial fan project, not affiliated with or endorsed by Square Enix.
+A **native PC port** of *Dirge of Cerberus: Final Fantasy VII* (PlayStation 2, 2006) by **static recompilation** with the project's own PS2 engine. **Beta**, playable in our tests. With engine 0.1.47 on Windows we tested the intro, menus, the first fight of the prologue, pause and Game Over, with sound, and saving and loading the pause menu's temporary save; the next chapter was only seen with engine 0.1.45. On Linux / SteamOS save states save and load. You will need your own copy of the **American** release (SLUS-21419, Redump "Dirge of Cerberus - Final Fantasy VII (USA)") as an .iso. *Final Fantasy VII* and *Dirge of Cerberus* are trademarks of Square Enix; this is a non-commercial fan project, not affiliated with or endorsed by Square Enix.
 
-**Platforms:** Windows 10/11 (install Visual Studio 2022 Build Tools with C++ and CMake, then run `gerar.cmd` and play with `jogar.cmd`), and Linux / SteamOS through Proton at the same stage (beta; tested with GE-Proton 11, other Proton versions may work but were not tested; install it in Steam, then generate with `scripts/linux/gerar.sh --iso <your ISO>` and play with `jogar.sh`). Measured: 30 fps (the game's own speed) in menus, videos and action scenes on PC 1 (Ryzen 7 9800X3D, RTX 5080); about 12 in action scenes on a Linux handheld (Legion Go S). Machines not listed are not measured yet.
+**Platforms:** Windows 10/11 (install Visual Studio 2022 Build Tools with C++ and CMake, then run `gerar.cmd` and play with `jogar.cmd`), and Linux / SteamOS through Proton at the same stage (beta; tested with GE-Proton 11, other Proton versions may work but were not tested; install it in Steam, then generate with `scripts/linux/gerar.sh --iso <your ISO>` and play with `jogar.sh`). Measured: 30 fps in menus and videos and about 35 in the first fight on PC 1 (Ryzen 7 9800X3D, RTX 5080); about 12 in the first fight on a Linux handheld (Legion Go S) at 10 W. Machines not listed are not measured yet.
 
 **How it is made:** Otavix is a non-profit fan project developed with the help of AI assistants (Anthropic's Claude), which write and test much of the code under the author's direction. Every release is tested before it is published, and player reports feed the same loop.
