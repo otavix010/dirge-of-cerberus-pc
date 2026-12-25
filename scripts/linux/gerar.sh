@@ -583,7 +583,10 @@ vu1() {
     rm -rf "$vu" "$dv"; mkdir -p "$vu"
     if [ -f "$rec" ]; then
         elf_estendido   # o microcódigo pode estar no código descomprimido (Tekken 5)
-        if "$WINE" "$PAC/bin/otx_ferramentas.exe" extrai_vu1 extrai "$(z "$rec")" "$(z "$ELF_BASE")" "$(z "$dv")" >> "$LOG" 2>&1; then ok=1
+        # a receita vale para um executável só: o do disco (Dirge of Cerberus) ou o estendido
+        local elfV=$ELF_BASE
+        grep -q "\"elf_sha1\": *\"$(sha1_de "$ELF")\"" "$rec" && elfV=$ELF
+        if "$WINE" "$PAC/bin/otx_ferramentas.exe" extrai_vu1 extrai "$(z "$rec")" "$(z "$elfV")" "$(z "$dv")" >> "$LOG" 2>&1; then ok=1
         else msg 'AVISO: não deu para montar o VU1 nativo; a geometria fica no interpretador (mais lento)'; fi
     fi
     if [ $ok = 0 ]; then mkdir -p "$dv"; : > "$dv/inicios.txt"; : > "$dv/extras.txt"; fi
